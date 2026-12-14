@@ -1,0 +1,29 @@
+KIBAA CLOUD WEBSITE + ORDER DATABASE
+
+Included:
+- index.html: customer website, menu, cart and order form
+- admin.html: private admin sign-in and order dashboard
+- app.js / admin.js: customer ordering and admin order management
+- styles.css: responsive styling
+- config.js: Supabase connection settings (placeholders)
+- supabase-schema.sql: database table, validation and row-level security policies
+
+MENU
+Chicken Biryani ₹130
+Chicken Biryani + Chicken Fry ₹190
+Mini Chicken Biryani ₹100
+Paneer Mushroom Mixed Pulao ₹120
+Paneer Pulao ₹140
+Mushroom Pulao ₹140
+Delivery: ₹20 per order, Jeypore only.
+Contact/WhatsApp: 8847893176
+
+REQUIRED ONE-TIME ACCOUNT CONNECTION (cannot be performed without account access)
+1. Create a free Supabase project at https://supabase.com/ and choose a strong database password.
+2. In Supabase SQL Editor, run the contents of supabase-schema.sql after replacing ADMIN_EMAIL in the two policy expressions with your admin email.
+3. In Supabase Authentication > Users, create the admin user with that email and a strong password.
+4. In Supabase Project Settings > API, copy the Project URL and anon/public key. Put them in config.js as supabaseUrl and supabaseAnonKey. Never use or share the service_role/secret key.
+5. Upload the contents of this folder to a Netlify site (or connect a Git repository). The publish directory is this folder; no build command is needed.
+6. Open /admin.html and sign in with the admin email/password created in step 3.
+
+Important: Until steps 1-4 are completed, order submissions will not be stored. Do not publish config.js with a service_role key. The public anon key is designed to be used in browser code; database access is restricted by the SQL row-level security policies.
